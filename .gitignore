@@ -1,0 +1,20 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+keys/
+data/
+*.pdf
+*.pem
+*.key
+*.p12
+credentials.json
+.DS_Store
+
+# Local logs
+*.log
+logs/
+
+# Editor
+.vscode/
+.idea/

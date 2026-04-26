@@ -1,0 +1,34 @@
+{
+  "name": "seo-automation-template",
+  "version": "1.0.0",
+  "description": "Automated multi-client SEO + GEO reporting and execution system, white-label, Claude-driven",
+  "type": "module",
+  "scripts": {
+    "add-client": "node scripts/00-add-client.js",
+    "pull-gsc": "node scripts/01-pull-gsc.js",
+    "pull-ahrefs": "node scripts/02-pull-ahrefs.js",
+    "crawl": "node scripts/03-crawl-technical.js",
+    "analyze": "node scripts/04-analyze.js",
+    "build-tasks": "node scripts/05-build-tasks.js",
+    "retrospective": "node scripts/06-retrospective.js",
+    "generate-reports": "node scripts/07-generate-report.js",
+    "review-email": "node scripts/08-review-email.js",
+    "deliver": "node scripts/09-deliver-report.js",
+    "implement": "node scripts/10-implement.js",
+    "publish-scheduled": "node scripts/10b-publish-scheduled.js",
+    "run-all": "node scripts/orchestrator.js",
+    "dashboard": "node scripts/dashboard.js",
+    "bot": "node bot/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.36.3",
+    "discord.js": "^14.26.0",
+    "dotenv": "^16.4.5",
+    "express": "^5.2.1",
+    "googleapis": "^144.0.0",
+    "handlebars": "^4.7.8",
+    "node-cron": "^3.0.3",
+    "puppeteer": "^22.0.0",
+    "resend": "^4.0.0"
+  }
+}

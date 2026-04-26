@@ -1,0 +1,16 @@
+{
+  "_comment": "Example schedule. Real schedules are written by scripts/05-build-tasks.js + scripts/10b-publish-scheduled.js. Filename pattern: <client-id>-<YYYY-MM>.json",
+  "clientId": "example-client",
+  "month": "2026-04",
+  "items": [
+    {
+      "type": "blog-post",
+      "publishOn": "2026-04-08",
+      "status": "scheduled",
+      "title": "Example pillar article title",
+      "slug": "example-pillar-article",
+      "wordCount": 1800,
+      "targetKeyword": "example primary keyword"
+    }
+  ]
+}

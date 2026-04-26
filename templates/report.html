@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SEO Report ; {{client.name}} ; {{monthFormatted}}</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --primary: {{primaryColor}};
+      --accent:  {{accentColor}};
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #fff;
+      color: #1a1a1a;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* ===================== COVER ===================== */
+    .cover {
+      background: var(--primary);
+      color: #fff;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 56px 64px;
+      page-break-after: always;
+    }
+
+    .cover-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover-logo-img {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .cover-logo-text {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .cover-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .cover-title {
+      font-size: 56px;
+      font-weight: 900;
+      text-transform: uppercase;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .cover-subtitle {
+      font-size: 20px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 40px;
+    }
+
+    .cover-meta {
+      display: flex;
+      gap: 40px;
+    }
+
+    .cover-meta-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .cover-meta-value {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .cover-meta-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.38);
+    }
+
+    .cover-footer {
+      font-size: 10px;
+      color: rgba(255,255,255,0.28);
+    }
+
+    /* ===================== INTERIOR PAGES ===================== */
+    .page {
+      padding: 52px 64px 48px;
+      page-break-after: always;
+    }
+
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 2px solid var(--primary);
+      margin-bottom: 36px;
+    }
+
+    .page-header-left {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #aaa;
+    }
+
+    .page-header-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .page-header-logo-img {
+      height: 22px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .section-eyebrow {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: #0f0f0f;
+      margin-bottom: 22px;
+    }
+
+    h3 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #0f0f0f;
+      margin-bottom: 12px;
+      margin-top: 28px;
+    }
+
+    /* ===================== STAT CARDS ===================== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: var(--primary);
+      border-radius: 6px;
+      padding: 18px 16px;
+    }
+
+    .stat-label {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.42);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 5px;
+    }
+
+    .stat-delta {
+      font-size: 10px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* ===================== TABLES ===================== */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    thead th {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #aaa;
+      text-align: left;
+      padding: 7px 10px;
+      border-bottom: 1px solid #eee;
+    }
+
+    tbody tr:nth-child(even) { background: #f9f9f9; }
+
+    tbody td {
+      padding: 8px 10px;
+      font-size: 11.5px;
+      color: #444;
+      border-bottom: 1px solid #f2f2f2;
+    }
+
+    tbody td:first-child {
+      font-weight: 600;
+      color: #111;
+    }
+
+    /* ===================== NARRATIVE BLOCKS ===================== */
+    .narrative {
+      background: #f7f7f7;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 6px 6px 0;
+      padding: 22px 24px;
+      margin-bottom: 26px;
+    }
+
+    .narrative p {
+      margin-bottom: 12px;
+      line-height: 1.8;
+      color: #333;
+      font-size: 12.5px;
+    }
+
+    .narrative p:last-child { margin-bottom: 0; }
+
+    /* ===================== TASK LIST ===================== */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .task-item {
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .task-priority {
+      flex-shrink: 0;
+      font-size: 8px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      padding: 3px 7px;
+      margin-top: 1px;
+    }
+
+    .priority-high   { background: var(--primary); color: #fff; }
+    .priority-medium { background: #eee; color: #555; }
+    .priority-low    { background: #f5f5f5; color: #888; }
+
+    .task-content { flex: 1; }
+
+    .task-name {
+      font-size: 12px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    .task-rationale {
+      font-size: 11px;
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* ===================== RETRO TASK TABLE ===================== */
+    .status-completed    { color: #16a34a; font-weight: 600; }
+    .status-in-progress  { color: #d97706; font-weight: 600; }
+    .status-not-started  { color: #9ca3af; font-weight: 500; }
+
+    .retro-score {
+      display: flex;
+      gap: 24px;
+      margin-bottom: 24px;
+      padding: 18px 20px;
+      background: #f7f7f7;
+      border-radius: 6px;
+    }
+
+    .retro-score-item { text-align: center; }
+    .retro-score-value { font-size: 28px; font-weight: 900; color: var(--primary); }
+    .retro-score-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #aaa; }
+
+    /* ===================== CONTENT CALENDAR ===================== */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .calendar-card {
+      border: 1px solid #eee;
+      border-radius: 6px;
+      padding: 14px 16px;
+    }
+
+    .calendar-week {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .calendar-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 4px;
+    }
+
+    .calendar-keyword {
+      font-size: 10.5px;
+      color: #666;
+      margin-bottom: 4px;
+    }
+
+    .calendar-keyword span {
+      background: #f0f0f0;
+      border-radius: 3px;
+      padding: 1px 6px;
+      font-family: monospace;
+    }
+
+    .calendar-type {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 6px;
+    }
+
+    .calendar-rationale {
+      font-size: 10.5px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* ===================== AUTHORITY CARDS ===================== */
+    .authority-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .authority-card {
+      border: 1.5px solid #eee;
+      border-radius: 6px;
+      padding: 16px 18px;
+    }
+
+    .authority-label {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #aaa;
+      margin-bottom: 8px;
+    }
+
+    .authority-value {
+      font-size: 30px;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    /* ===================== QUICK WINS ===================== */
+    .quick-win-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid #f2f2f2;
+    }
+
+    .quick-win-row:nth-child(even) { background: #f9f9f9; }
+
+    .quick-win-kw { font-size: 11.5px; font-weight: 600; color: #111; }
+    .quick-win-pos {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--primary);
+      border-radius: 4px;
+      padding: 2px 8px;
+    }
+
+    .quick-win-impr { font-size: 10.5px; color: #888; }
+
+    /* ===================== TECHNICAL ISSUES ===================== */
+    .issue-chip {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-size: 10px;
+      font-weight: 700;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .chip-error   { background: #fee2e2; color: #b91c1c; }
+    .chip-warning { background: #fef3c7; color: #92400e; }
+    .chip-ok      { background: #dcfce7; color: #15803d; }
+
+    /* ===================== PAGE FOOTER ===================== */
+    .page-footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid #eee;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      color: #ccc;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover">
+  <div class="cover-top">
+    {{#if logoDataUri}}
+      <img class="cover-logo-img" src="{{logoDataUri}}" alt="{{client.name}} logo" />
+    {{else}}
+      <div class="cover-logo-text">{{client.name}}</div>
+    {{/if}}
+  </div>
+
+  <div>
+    <div class="cover-badge">Monthly SEO Report</div>
+    <div class="cover-title">Search<br />Performance</div>
+    <div class="cover-subtitle">{{client.name}} ; {{monthFormatted}}</div>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="cover-meta-value">{{reportingPeriodFormatted}}</span>
+        <span class="cover-meta-label">Reporting Period</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-value">{{client.domain}}</span>
+        <span class="cover-meta-label">Domain</span>
+      </div>
+      <div class="cover-meta-item">
+        <span class="cover-meta-value">{{gsc.ranges.current.startDate}}</span>
+        <span class="cover-meta-label">30-Day Window Start</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    Generated {{generatedAt}} &nbsp;·&nbsp; Confidential
+  </div>
+</div>
+
+
+<!-- ==================== SECTION 1: RETROSPECTIVE ==================== -->
+{{#if hasRetrospective}}
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Section 1 ; Retrospective</div>
+  <h2>Last Month Review</h2>
+  <p style="color:#666;margin-bottom:20px;font-size:12px;">Committed tasks from {{priorMonthFormatted}} and their completion status.</p>
+
+  {{#if retroScore}}
+  <div class="retro-score">
+    <div class="retro-score-item">
+      <div class="retro-score-value">{{retroScore.completionRate}}%</div>
+      <div class="retro-score-label">Completion Rate</div>
+    </div>
+    <div class="retro-score-item">
+      <div class="retro-score-value">{{retroScore.completed}}</div>
+      <div class="retro-score-label">Completed</div>
+    </div>
+    <div class="retro-score-item">
+      <div class="retro-score-value">{{retroScore.inProgress}}</div>
+      <div class="retro-score-label">In Progress</div>
+    </div>
+    <div class="retro-score-item">
+      <div class="retro-score-value">{{retroScore.notStarted}}</div>
+      <div class="retro-score-label">Not Started</div>
+    </div>
+    <div class="retro-score-item">
+      <div class="retro-score-value">{{retroScore.total}}</div>
+      <div class="retro-score-label">Total Tasks</div>
+    </div>
+  </div>
+  {{/if}}
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Task</th>
+        <th>Priority</th>
+        <th>Status</th>
+        <th>Completed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each priorTasks}}
+      <tr>
+        <td>{{id}}</td>
+        <td>{{task}}</td>
+        <td>{{priority}}</td>
+        <td class="{{statusClass status}}">{{statusLabel status}}</td>
+        <td style="font-size:10px;white-space:nowrap;">{{#if completedAt}}{{completedAt}}{{#if completedBy}} <span style="font-size:8px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:{{#if (eq completedBy 'auto')}}#2563eb{{else}}#888{{/if}};">{{completedBy}}</span>{{/if}}{{else}};{{/if}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  {{#if retrospectiveNarrative}}
+  <h3>Analysis</h3>
+  <div class="narrative">
+    {{#each (splitParagraphs retrospectiveNarrative)}}
+      <p>{{this}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if contentPerformance.length}}
+  <h3 style="margin-top:28px;">Content Performance</h3>
+  <p style="color:#888;margin-bottom:14px;font-size:11px;">How last month's published articles are performing in search.</p>
+  <table class="data-table" style="width:100%;">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Article</th>
+        <th>Clicks</th>
+        <th>Impressions</th>
+        <th>Position</th>
+        <th>CTR</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each contentPerformance}}
+      <tr>
+        <td style="text-align:left;font-size:11px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{title}}</td>
+        <td>{{clicks}}</td>
+        <td>{{impressions}}</td>
+        <td>{{position}}</td>
+        <td>{{ctr}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Section 1 of 2 ; Retrospective</span>
+  </div>
+</div>
+{{/if}}
+
+
+<!-- ==================== SECTION 2: FORWARD PLAN ; GSC SNAPSHOT ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Section 2 ; Forward Plan</div>
+  <h2>Traffic Snapshot</h2>
+  <p style="color:#888;margin-bottom:22px;font-size:11px;">30 days ending {{gsc.ranges.current.endDate}} vs. prior 30 days</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Clicks</div>
+      <div class="stat-value">{{formatNumber gsc.current.summary.clicks}}</div>
+      <div class="stat-delta">{{gsc.clicksDelta}} vs prior period</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Impressions</div>
+      <div class="stat-value">{{formatNumber gsc.current.summary.impressions}}</div>
+      <div class="stat-delta">{{gsc.impressionsDelta}} vs prior period</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg. CTR</div>
+      <div class="stat-value">{{formatPct gsc.current.summary.ctr}}</div>
+      <div class="stat-delta">{{gsc.ctrPct}} vs prior period</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Avg. Position</div>
+      <div class="stat-value">{{formatPos gsc.current.summary.position}}</div>
+      <div class="stat-delta">{{gsc.positionDelta}} vs prior period</div>
+    </div>
+  </div>
+
+  <h3>Top Pages</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Page</th>
+        <th>Clicks</th>
+        <th>Impressions</th>
+        <th>CTR</th>
+        <th>Avg. Position</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each gsc.current.topPages}}
+      <tr>
+        <td>{{inc @index}}</td>
+        <td style="font-family:monospace;font-size:11px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{urlPath (lookup keys 0)}}</td>
+        <td>{{formatNumber clicks}}</td>
+        <td>{{formatNumber impressions}}</td>
+        <td>{{formatPct ctr}}</td>
+        <td>{{formatPos position}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <h3>Top Keywords</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Keyword</th>
+        <th>Clicks</th>
+        <th>Impressions</th>
+        <th>CTR</th>
+        <th>Avg. Position</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each gsc.current.topQueries}}
+      <tr>
+        <td>{{inc @index}}</td>
+        <td>{{lookup keys 0}}</td>
+        <td>{{formatNumber clicks}}</td>
+        <td>{{formatNumber impressions}}</td>
+        <td>{{formatPct ctr}}</td>
+        <td>{{formatPos position}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  {{#if gscTrends.length}}
+  <h3 style="margin-top:28px;">Monthly Trend</h3>
+  <p style="color:#888;margin-bottom:14px;font-size:11px;">Site-wide performance across all tracked months.</p>
+  <table>
+    <thead>
+      <tr><th>Month</th><th>Clicks</th><th>Impressions</th><th>CTR</th><th>Avg. Position</th></tr>
+    </thead>
+    <tbody>
+      {{#each gscTrends}}
+      <tr>
+        <td style="font-weight:600;">{{formatMonth month}}</td>
+        <td>{{formatNumber clicks}}</td>
+        <td>{{formatNumber impressions}}</td>
+        <td>{{formatPct ctr}}</td>
+        <td>{{formatPos position}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#if rankHistory.length}}
+  <h3 style="margin-top:28px;">Target Keyword Rankings</h3>
+  <p style="color:#888;margin-bottom:14px;font-size:11px;">Position history for client target keywords. Green = top 10, red = position 30+.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:40%;">Keyword</th>
+        {{#with (lookup rankHistory 0)}}{{#each history}}<th>{{formatMonth month}}</th>{{/each}}{{/with}}
+      </tr>
+    </thead>
+    <tbody>
+      {{#each rankHistory}}
+      <tr>
+        <td style="font-size:11px;">{{keyword}}</td>
+        {{#each history}}
+        <td style="font-weight:700;{{#if position}}{{#if (lt position 10)}}color:#2e7d32;{{else}}{{#if (gt position 30)}}color:#c62828;{{/if}}{{/if}}{{/if}}">{{#if position}}{{position}}{{else}};{{/if}}</td>
+        {{/each}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Section 2 ; Traffic Snapshot</span>
+  </div>
+</div>
+
+
+<!-- ==================== WHERE WE'RE WINNING ==================== -->
+{{#if (or winningKeywords.length winningPages.length)}}
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Forward Plan ; Performance</div>
+  <h2>Where We're Winning</h2>
+  <p style="color:#888;margin-bottom:22px;font-size:11px;">Top performing keywords and pages driving traffic to your site this period.</p>
+
+  {{#if winningKeywords.length}}
+  <h3 style="margin-top:0;">Top Keywords by Clicks</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Keyword</th>
+        <th>Clicks</th>
+        <th>Impressions</th>
+        <th>CTR</th>
+        <th>Position</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each winningKeywords}}
+      <tr>
+        <td>{{inc @index}}</td>
+        <td>{{lookup keys 0}}</td>
+        <td>{{formatNumber clicks}}</td>
+        <td>{{formatNumber impressions}}</td>
+        <td>{{formatPct ctr}}</td>
+        <td style="font-weight:700;{{#if position}}{{#if (lte position 10)}}color:#2e7d32;{{/if}}{{/if}}">{{formatPos position}}{{#if position}}{{#if (lte position 10)}} ★{{/if}}{{/if}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#if winningPages.length}}
+  <h3>Top Pages by Clicks</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Page</th>
+        <th>Clicks</th>
+        <th>Impressions</th>
+        <th>CTR</th>
+        <th>Position</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each winningPages}}
+      <tr>
+        <td>{{inc @index}}</td>
+        <td style="font-family:monospace;font-size:11px;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{urlPath (lookup keys 0)}}</td>
+        <td>{{formatNumber clicks}}</td>
+        <td>{{formatNumber impressions}}</td>
+        <td>{{formatPct ctr}}</td>
+        <td style="font-weight:700;{{#if position}}{{#if (lte position 10)}}color:#2e7d32;{{/if}}{{/if}}">{{formatPos position}}{{#if position}}{{#if (lte position 10)}} ★{{/if}}{{/if}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#if performanceHighlights}}
+  <h3>Analysis</h3>
+  <div class="narrative">
+    {{#each (splitParagraphs performanceHighlights)}}
+      <p>{{this}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Where We're Winning</span>
+  </div>
+</div>
+{{/if}}
+
+
+<!-- ==================== COVERAGE GAPS ==================== -->
+{{#if (or coverageGaps.length coverageGapNarrative)}}
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Forward Plan ; Gaps</div>
+  <h2>Coverage Gaps</h2>
+  <p style="color:#888;margin-bottom:22px;font-size:11px;">Target keywords where your site is not yet ranking or is ranking poorly (position 50+).</p>
+
+  {{#if coverageGaps.length}}
+  <table>
+    <thead>
+      <tr>
+        <th>Target Keyword</th>
+        <th>Current Position</th>
+        <th>Impressions</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each coverageGaps}}
+      <tr>
+        <td>{{keyword}}</td>
+        <td style="color:#c62828;font-weight:700;">{{#if position}}{{formatPos position}}{{else}};{{/if}}</td>
+        <td>{{formatNumber impressions}}</td>
+        <td><span class="issue-chip {{#if (eq status 'Not ranking')}}chip-error{{else}}chip-warning{{/if}}">{{status}}</span></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <p style="color:#2e7d32;margin-bottom:20px;font-size:12px;font-weight:600;">All target keywords are ranking in the top 50 ; great progress!</p>
+  {{/if}}
+
+  {{#if coverageGapNarrative}}
+  <h3>Analysis</h3>
+  <div class="narrative">
+    {{#each (splitParagraphs coverageGapNarrative)}}
+      <p>{{this}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Coverage Gaps</span>
+  </div>
+</div>
+{{/if}}
+
+
+<!-- ==================== COMPETITOR LANDSCAPE ==================== -->
+{{#if (or competitorTable.length competitorDRs.length competitorNarrative)}}
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Forward Plan ; Competition</div>
+  <h2>Competitor Landscape</h2>
+  <p style="color:#888;margin-bottom:22px;font-size:11px;">How your search presence compares to key competitors.</p>
+
+  {{#if competitorDRs.length}}
+  <h3 style="margin-top:0;">Domain Rating Comparison</h3>
+  <div class="stats-grid" style="grid-template-columns:repeat({{inc competitorDRs.length}}, 1fr);margin-bottom:28px;">
+    <div class="stat-card">
+      <div class="stat-label">{{client.domain}}</div>
+      <div class="stat-value">{{ahrefs.domainRating}}</div>
+      <div class="stat-delta">Your DR</div>
+    </div>
+    {{#each competitorDRs}}
+    <div class="stat-card" style="background:#f7f7f7;">
+      <div class="stat-label" style="color:#999;">{{domain}}</div>
+      <div class="stat-value" style="color:var(--primary);">{{#if dr}}{{dr}}{{else}}N/A{{/if}}</div>
+      <div class="stat-delta" style="color:#bbb;">Competitor DR</div>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if competitorTable.length}}
+  <h3>Keyword Position Comparison</h3>
+  <p style="color:#888;margin-bottom:14px;font-size:11px;">Your ranking vs. competitors for shared keywords. Green = top 10, red = 30+, ; = not in top 100.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:38%;">Keyword</th>
+        <th>Us</th>
+        {{#with (lookup competitorTable 0)}}{{#each competitors}}
+        <th style="font-size:9px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{domain}}</th>
+        {{/each}}{{/with}}
+      </tr>
+    </thead>
+    <tbody>
+      {{#each competitorTable}}
+      <tr>
+        <td style="font-size:11px;">{{keyword}}</td>
+        <td style="font-weight:700;{{#if ourPosition}}{{#if (lt ourPosition 10)}}color:#2e7d32;{{else}}{{#if (gt ourPosition 30)}}color:#c62828;{{/if}}{{/if}}{{/if}}">{{#if ourPosition}}{{ourPosition}}{{else}};{{/if}}</td>
+        {{#each competitors}}
+        <td style="color:#777;{{#if position}}{{#if (lt position 10)}}color:#2e7d32;font-weight:600;{{/if}}{{/if}}">{{#if position}}{{position}}{{else}};{{/if}}</td>
+        {{/each}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{else}}
+  <p style="color:#888;margin-bottom:20px;font-size:12px;">Keyword position comparison data is not yet available. As the site builds rankings, this table will populate with head-to-head keyword comparisons.</p>
+  {{/if}}
+
+  {{#if competitorNarrative}}
+  <h3>Analysis</h3>
+  <div class="narrative">
+    {{#each (splitParagraphs competitorNarrative)}}
+      <p>{{this}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Competitor Landscape</span>
+  </div>
+</div>
+{{/if}}
+
+
+<!-- ==================== BACKLINK PROFILE & STRATEGY ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Forward Plan ; Authority</div>
+  <h2>Backlink Profile & Strategy</h2>
+  <p style="color:#888;margin-bottom:22px;font-size:11px;">Your site's backlink strength and how it compares to competitors.</p>
+
+  <div class="authority-grid" style="margin-bottom:28px;">
+    <div class="authority-card">
+      <div class="authority-label">Domain Rating</div>
+      <div class="authority-value">{{ahrefs.domainRating}}</div>
+    </div>
+    <div class="authority-card">
+      <div class="authority-label">Referring Domains</div>
+      <div class="authority-value">{{formatNumber ahrefs.referringDomains}}</div>
+    </div>
+    <div class="authority-card">
+      <div class="authority-label">Est. Organic Traffic</div>
+      <div class="authority-value">{{formatNumber ahrefs.organicTraffic}}</div>
+    </div>
+  </div>
+
+  {{#if competitorDRs.length}}
+  <h3>Competitor DR Comparison</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Domain</th>
+        <th>Domain Rating</th>
+        <th>Gap vs. You</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td style="font-weight:700;color:var(--primary);">{{client.domain}} (You)</td>
+        <td style="font-weight:700;">{{ahrefs.domainRating}}</td>
+        <td>;</td>
+      </tr>
+      {{#each competitorDRs}}
+      <tr>
+        <td>{{domain}}</td>
+        <td style="font-weight:700;{{#if dr}}{{#if (gt dr ../ahrefs.domainRating)}}color:#c62828;{{else}}color:#2e7d32;{{/if}}{{/if}}">{{#if dr}}{{dr}}{{else}}N/A{{/if}}</td>
+        <td>{{#if dr}}{{delta dr ../ahrefs.domainRating}}{{else}};{{/if}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#if backlinkNarrative}}
+  <h3>Strategy</h3>
+  <div class="narrative">
+    {{#each (splitParagraphs backlinkNarrative)}}
+      <p>{{this}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Backlink Profile & Strategy</span>
+  </div>
+</div>
+
+
+<!-- ==================== SECTION 2 CONTINUED: QUICK WINS + AUTHORITY ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Forward Plan ; Opportunities</div>
+  <h2>Quick Wins</h2>
+  <p style="color:#888;margin-bottom:16px;font-size:11px;">Keywords ranking positions 5–20 with 50+ impressions ; low-effort, high-impact optimization targets.</p>
+
+  {{#if gsc.quickWins.length}}
+  <div style="margin-bottom:28px;">
+    {{#each gsc.quickWins}}
+    <div class="quick-win-row">
+      <div class="quick-win-kw">{{lookup keys 0}}</div>
+      <div class="quick-win-impr">{{formatNumber impressions}} impressions</div>
+      <div class="quick-win-pos">Pos {{formatPos position}}</div>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <p style="color:#aaa;margin-bottom:28px;">No quick win opportunities identified this period.</p>
+  {{/if}}
+
+  <h3>Site Authority</h3>
+  <div class="authority-grid">
+    <div class="authority-card">
+      <div class="authority-label">Domain Rating</div>
+      <div class="authority-value">{{ahrefs.domainRating}}</div>
+    </div>
+    <div class="authority-card">
+      <div class="authority-label">Referring Domains</div>
+      <div class="authority-value">{{formatNumber ahrefs.referringDomains}}</div>
+    </div>
+    <div class="authority-card">
+      <div class="authority-label">Est. Organic Traffic</div>
+      <div class="authority-value">{{formatNumber ahrefs.organicTraffic}}</div>
+    </div>
+  </div>
+
+  <h3>Technical Issues Found</h3>
+  <div style="margin-bottom:20px;">
+    <span class="issue-chip {{#if (gt crawl.crawlSummary.brokenCount 0)}}chip-error{{else}}chip-ok{{/if}}">
+      {{crawl.crawlSummary.brokenCount}} Broken Links
+    </span>
+    <span class="issue-chip {{#if (gt crawl.crawlSummary.missingMetaCount 0)}}chip-warning{{else}}chip-ok{{/if}}">
+      {{crawl.crawlSummary.missingMetaCount}} Missing Meta
+    </span>
+    <span class="issue-chip {{#if (gt crawl.crawlSummary.redirectChainCount 0)}}chip-warning{{else}}chip-ok{{/if}}">
+      {{crawl.crawlSummary.redirectChainCount}} Redirect Chains
+    </span>
+    <span class="issue-chip {{#if (gt crawl.crawlSummary.thinContentCount 0)}}chip-warning{{else}}chip-ok{{/if}}">
+      {{crawl.crawlSummary.thinContentCount}} Thin Content Pages
+    </span>
+  </div>
+
+  {{#if crawl.brokenLinks.length}}
+  <table>
+    <thead><tr><th>Broken URL</th><th>Status</th></tr></thead>
+    <tbody>
+      {{#each crawl.brokenLinks}}
+      <tr>
+        <td style="max-width:360px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{url}}</td>
+        <td><span class="issue-chip chip-error">{{statusCode}}</span></td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#if ahrefs.competitorComparison.length}}
+  <h3 style="margin-top:24px;">Competitor Position Comparison</h3>
+  <p style="color:#888;margin-bottom:14px;font-size:11px;">Your ranking vs. competitors for shared keywords. ; = not in top 100.</p>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:38%;">Keyword</th>
+        <th>Us</th>
+        {{#with (lookup ahrefs.competitorComparison 0)}}{{#each competitors}}
+        <th style="font-size:9px;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{domain}}</th>
+        {{/each}}{{/with}}
+      </tr>
+    </thead>
+    <tbody>
+      {{#each ahrefs.competitorComparison}}
+      <tr>
+        <td style="font-size:11px;">{{keyword}}</td>
+        <td style="font-weight:700;{{#if ourPosition}}{{#if (lt ourPosition 10)}}color:#2e7d32;{{else}}{{#if (gt ourPosition 30)}}color:#c62828;{{/if}}{{/if}}{{/if}}">{{#if ourPosition}}{{ourPosition}}{{else}};{{/if}}</td>
+        {{#each competitors}}
+        <td style="color:#777;{{#if position}}{{#if (lt position 10)}}color:#2e7d32;font-weight:600;{{/if}}{{/if}}">{{#if position}}{{position}}{{else}};{{/if}}</td>
+        {{/each}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Section 2 ; Opportunities & Authority</span>
+  </div>
+</div>
+
+
+<!-- ==================== SECTION 2 CONTINUED: EXECUTIVE SUMMARY + TASK LIST ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Forward Plan ; Analysis & Action</div>
+  <h2>Executive Summary</h2>
+
+  {{#if executiveSummary}}
+  <div class="narrative">
+    {{#each (splitParagraphs executiveSummary)}}
+      <p>{{this}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if implementation}}
+  <h3>What We Delivered</h3>
+  <p style="color:#888;margin-bottom:14px;font-size:11px;">Automated and manual work completed this month.</p>
+
+  {{#if implementation.articles.length}}
+  <div style="margin-bottom:16px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;margin-bottom:8px;">Articles Created ({{implementation.articles.length}})</div>
+    {{#each implementation.articles}}
+    <div style="padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:11px;">
+      <span style="font-weight:600;">{{h1}}</span>
+      {{#if url}}<span style="color:#888;"> ; {{url}}</span>{{/if}}
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if implementation.refreshes.length}}
+  <div style="margin-bottom:16px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#d97706;margin-bottom:8px;">Content Refreshed ({{implementation.refreshes.length}})</div>
+    {{#each implementation.refreshes}}
+    <div style="padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:11px;">
+      <span style="font-weight:600;">{{newTitle}}</span>
+      <span style="color:#888;"> ; {{url}}</span>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if implementation.metaUpdates.length}}
+  <div style="margin-bottom:16px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2e7d32;margin-bottom:8px;">Meta Updates ({{implementation.metaUpdates.length}})</div>
+    {{#each implementation.metaUpdates}}
+    <div style="padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:11px;">
+      <span style="font-weight:600;">{{title}}</span>
+      <span style="color:#888;"> ; {{url}}</span>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  {{#if implementation.schemas.length}}
+  <div style="margin-bottom:16px;">
+    <div style="font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#7c3aed;margin-bottom:8px;">Schema Injected ({{implementation.schemas.length}})</div>
+    {{#each implementation.schemas}}
+    <div style="padding:6px 0;border-bottom:1px solid rgba(0,0,0,0.05);font-size:11px;">{{schemaType}}</div>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{/if}}
+
+  <h3>Prioritized Tasks ; {{monthFormatted}}</h3>
+  <div class="task-list">
+    {{#each taskList}}
+    <div class="task-item">
+      <div class="task-priority {{priorityClass priority}}">{{priority}}</div>
+      <div class="task-content">
+        <div class="task-name" style="display:flex;align-items:center;gap:6px;">
+          {{task}}
+          {{#if implementable}}<span style="font-size:7px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#2563eb;background:rgba(37,99,235,0.08);padding:2px 6px;border-radius:3px;white-space:nowrap;">Auto</span>{{else}}<span style="font-size:7px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#888;background:rgba(0,0,0,0.05);padding:2px 6px;border-radius:3px;white-space:nowrap;">Manual</span>{{/if}}
+        </div>
+        <div class="task-rationale">{{rationale}}</div>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Section 2 ; Summary & Tasks</span>
+  </div>
+</div>
+
+
+<!-- ==================== SECTION 2 CONTINUED: CONTENT CALENDAR ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Forward Plan ; Content</div>
+  <h2>Content Calendar</h2>
+  <p style="color:#888;margin-bottom:20px;font-size:11px;">{{contentCalendarArticles}} articles across 4 weeks ; based on keyword gaps, quick win opportunities, and target keywords.</p>
+
+  <div class="calendar-grid">
+    {{#each contentCalendar}}
+    <div class="calendar-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+        <div class="calendar-week">Week {{week}}</div>
+        <div style="display:flex;gap:6px;align-items:center;">
+          {{#if publishDateFormatted}}<div style="font-size:9px;font-weight:700;letter-spacing:0.05em;color:#2563eb;">{{publishDateFormatted}}</div>{{/if}}
+          {{#if source}}<div style="font-size:8px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#bbb;">{{source}}</div>{{/if}}
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+        <div class="calendar-type">{{contentType}}</div>
+        {{#if vertical}}<div style="background:rgba(37,99,235,0.08);color:#2563eb;font-size:8px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">{{vertical}}</div>{{/if}}
+        {{#if aiFormat}}{{#unless (eq aiFormat "standard")}}<div style="background:#000;color:#fff;font-size:8px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:3px;">AI: {{aiFormat}}</div>{{/unless}}{{/if}}
+      </div>
+      <div class="calendar-title">{{title}}</div>
+      <div class="calendar-keyword">Target keyword: <span>{{targetKeyword}}</span></div>
+      <div class="calendar-rationale">{{rationale}}</div>
+    </div>
+    {{/each}}
+  </div>
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Generated {{generatedAt}} ; Confidential</span>
+  </div>
+</div>
+
+{{#if schemaAudit}}
+<!-- ==================== AI VISIBILITY PAGE ==================== -->
+<div class="page">
+  <div class="page-header">
+    <span>{{client.name}}</span>
+    <span>{{monthFormatted}}</span>
+  </div>
+
+  <div class="section-eyebrow">AI & LLM Visibility</div>
+  <h2>AI Visibility Report</h2>
+  <p style="color:#888;margin-bottom:28px;font-size:11px;">How well structured your site is for citation by ChatGPT, Google AI Overviews, Perplexity, and Bing Copilot.</p>
+
+  <!-- Score + key signals -->
+  <div style="display:grid;grid-template-columns:180px 1fr;gap:24px;margin-bottom:28px;align-items:start">
+
+    <!-- Score circle -->
+    <div style="background:#fff;border:1.5px solid #e0e0e0;border-radius:10px;padding:24px;text-align:center">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#bbb;margin-bottom:10px">Schema Score</div>
+      <div style="font-size:52px;font-weight:900;line-height:1;color:{{#if schemaAudit.schemaScore}}{{#gt schemaAudit.schemaScore 60}}#000{{else}}#000{{/gt}}{{else}}#000{{/if}}">{{schemaAudit.schemaScore}}</div>
+      <div style="font-size:13px;color:#999;margin-top:4px">out of 100</div>
+      <div style="margin-top:14px;font-size:10px;color:#aaa;line-height:1.5">Based on {{schemaAudit.pagesChecked}} pages checked</div>
+    </div>
+
+    <!-- Signal grid -->
+    <div style="background:#fff;border:1.5px solid #e0e0e0;border-radius:10px;padding:24px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#bbb;margin-bottom:16px">Key AI Signals</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:22px;height:22px;border-radius:50%;background:{{#if schemaAudit.hasFAQSchema}}#000{{else}}#f0f0f0{{/if}};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="color:{{#if schemaAudit.hasFAQSchema}}#fff{{else}}#bbb{{/if}};font-size:11px;font-weight:700">{{#if schemaAudit.hasFAQSchema}}✓{{else}}✗{{/if}}</span>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#000">FAQPage Schema</div>
+            <div style="font-size:10px;color:#999">Highest AI Overview impact</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:22px;height:22px;border-radius:50%;background:{{#if schemaAudit.hasBrandEntity}}#000{{else}}#f0f0f0{{/if}};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="color:{{#if schemaAudit.hasBrandEntity}}#fff{{else}}#bbb{{/if}};font-size:11px;font-weight:700">{{#if schemaAudit.hasBrandEntity}}✓{{else}}✗{{/if}}</span>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#000">Brand Entity</div>
+            <div style="font-size:10px;color:#999">Organization / LocalBusiness</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:22px;height:22px;border-radius:50%;background:{{#if schemaAudit.hasAuthorSchema}}#000{{else}}#f0f0f0{{/if}};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="color:{{#if schemaAudit.hasAuthorSchema}}#fff{{else}}#bbb{{/if}};font-size:11px;font-weight:700">{{#if schemaAudit.hasAuthorSchema}}✓{{else}}✗{{/if}}</span>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#000">Author / E-E-A-T</div>
+            <div style="font-size:10px;color:#999">Person schema on content</div>
+          </div>
+        </div>
+
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:22px;height:22px;border-radius:50%;background:{{#if schemaAudit.hasReviewSchema}}#000{{else}}#f0f0f0{{/if}};display:flex;align-items:center;justify-content:center;flex-shrink:0">
+            <span style="color:{{#if schemaAudit.hasReviewSchema}}#fff{{else}}#bbb{{/if}};font-size:11px;font-weight:700">{{#if schemaAudit.hasReviewSchema}}✓{{else}}✗{{/if}}</span>
+          </div>
+          <div>
+            <div style="font-size:11px;font-weight:700;color:#000">Reviews / Ratings</div>
+            <div style="font-size:10px;color:#999">Trust signal for AI tools</div>
+          </div>
+        </div>
+
+      </div>
+
+      {{#if schemaAudit.typesFound.length}}
+      <div style="margin-top:16px;padding-top:16px;border-top:1px solid #f0f0f0">
+        <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#bbb;margin-bottom:8px">Schema types found</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px">
+          {{#each schemaAudit.typesFound}}
+          <span style="background:#000;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:0.06em">{{this}}</span>
+          {{/each}}
+        </div>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <!-- Missing critical schemas -->
+  {{#if schemaAudit.missingCritical.length}}
+  <div style="background:#fff;border:1.5px solid #000;border-radius:10px;padding:22px;margin-bottom:16px">
+    <div style="font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#000;margin-bottom:14px">Critical Gaps ; Fix This Month</div>
+    {{#each schemaAudit.missingCritical}}
+    <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px;{{#unless @last}}padding-bottom:12px;border-bottom:1px solid #f0f0f0{{/unless}}">
+      <span style="background:#000;color:#fff;font-size:9px;font-weight:700;padding:3px 8px;border-radius:3px;letter-spacing:0.06em;flex-shrink:0;margin-top:1px">{{type}}</span>
+      <span style="font-size:11px;color:#555;line-height:1.5">{{reason}}</span>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <!-- AI visibility narrative -->
+  {{#if aiVisibilityNarrative}}
+  <div class="narrative">
+    {{#each (splitParagraphs aiVisibilityNarrative)}}
+    <p style="margin-bottom:12px;{{#if @last}}margin-bottom:0{{/if}}">{{this}}</p>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Generated {{generatedAt}} ; Confidential</span>
+  </div>
+</div>
+{{/if}}
+
+{{#if gbp}}
+<!-- ==================== GBP SECTION ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">Section 4 ; Google Business Profile</div>
+  <h2>Review Snapshot</h2>
+  <p style="color:#888;margin-bottom:22px;font-size:11px;">Data from Google Business Profile as of {{monthFormatted}}.</p>
+
+  <div class="stats-grid" style="margin-bottom:28px;">
+    <div class="stat-card">
+      <div class="stat-label">Average Rating</div>
+      <div class="stat-value">{{gbp.rating}}★</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Total Reviews</div>
+      <div class="stat-value">{{formatNumber gbp.totalReviews}}</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Reply Rate</div>
+      <div class="stat-value">{{gbp.replyRate}}%</div>
+      <div class="stat-delta" style="font-size:10px;color:#aaa;">of most recent 20 reviews</div>
+    </div>
+  </div>
+
+  {{#if gbp.recentReviews.length}}
+  <h3>Recent Reviews</h3>
+  <table style="margin-top:12px;">
+    <thead>
+      <tr><th>Reviewer</th><th>Rating</th><th>Comment</th><th>Replied</th><th>Date</th></tr>
+    </thead>
+    <tbody>
+      {{#each gbp.recentReviews}}
+      <tr>
+        <td style="font-weight:600;white-space:nowrap;">{{reviewer}}</td>
+        <td style="white-space:nowrap;font-weight:700;{{#if (gt ratingNum 3)}}color:#2e7d32;{{else}}color:#c62828;{{/if}}">{{ratingNum}}★</td>
+        <td style="font-size:11px;color:#555;">{{comment}}</td>
+        <td style="white-space:nowrap;{{#if replied}}color:#2e7d32;font-weight:600;{{else}}color:#aaa;{{/if}}">{{#if replied}}✓ Yes{{else}}No{{/if}}</td>
+        <td style="white-space:nowrap;font-size:11px;color:#888;">{{date}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Section 4 ; Google Business Profile</span>
+  </div>
+</div>
+{{/if}}
+
+<!-- ==================== CLOSING: NEXT STEPS ==================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-left">{{client.name}} ; {{monthFormatted}}</div>
+    <div class="page-header-right">
+      {{#if logoDataUri}}
+        <img class="page-header-logo-img" src="{{logoDataUri}}" alt="" />
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="section-eyebrow">What Happens Next</div>
+  <h2>Next Steps</h2>
+
+  {{#if contentCalendar.length}}
+  <h3 style="margin-top:20px;">Scheduled Content</h3>
+  <p style="color:#888;margin-bottom:12px;font-size:11px;">These articles will publish automatically on the dates shown.</p>
+  <table class="data-table" style="width:100%;">
+    <thead>
+      <tr>
+        <th style="text-align:left;">Article</th>
+        <th>Publish Date</th>
+        <th>Vertical</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each contentCalendar}}
+      <tr>
+        <td style="text-align:left;font-size:11px;">{{title}}</td>
+        <td style="white-space:nowrap;font-weight:600;color:#2563eb;">{{#if publishDateFormatted}}{{publishDateFormatted}}{{else}}Week {{week}}{{/if}}</td>
+        <td style="font-size:10px;text-transform:uppercase;letter-spacing:0.05em;color:#888;">{{#if vertical}}{{vertical}}{{else}};{{/if}}</td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+  {{/if}}
+
+  {{#if manualTasks.length}}
+  <h3 style="margin-top:24px;">Action Items Requiring Your Attention</h3>
+  <p style="color:#888;margin-bottom:12px;font-size:11px;">These tasks need manual work or client input ; they won't be done automatically.</p>
+  {{#each manualTasks}}
+  <div style="padding:8px 0;border-bottom:1px solid rgba(0,0,0,0.05);">
+    <div style="font-size:12px;font-weight:600;color:#111;">{{task}}</div>
+    <div style="font-size:10px;color:#888;margin-top:2px;">{{rationale}}</div>
+  </div>
+  {{/each}}
+  {{/if}}
+
+  <div style="margin-top:28px;padding:20px;background:rgba(37,99,235,0.04);border-radius:8px;border:1px solid rgba(37,99,235,0.1);">
+    <div style="font-size:11px;font-weight:700;color:#2563eb;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Next Report</div>
+    <div style="font-size:13px;color:#333;">Your next monthly SEO report will be delivered on <strong>{{nextReportDate}}</strong>.</div>
+    <div style="font-size:11px;color:#888;margin-top:4px;">Questions or feedback? Reply to this email ; it goes straight to your account manager.</div>
+  </div>
+
+  <div class="page-footer">
+    <span>{{client.name}} ; SEO Report {{monthFormatted}}</span>
+    <span>Generated {{generatedAt}} ; Confidential</span>
+  </div>
+</div>
+
+</body>
+</html>

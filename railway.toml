@@ -1,0 +1,19 @@
+# Railway deployment config for the SEO System.
+#
+# Runs the Discord bot as a persistent service.
+# The bot handles slash commands and schedules monitoring + monthly pipelines internally.
+#
+# Setup steps:
+#   1. Create a new Railway project
+#   2. Add this repo as the source
+#   3. Add a Volume and mount it at /app/data (persists task history + raw data + snapshots)
+#   4. Set all environment variables (see .env.example)
+#   5. Deploy; bot starts and stays online
+
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+startCommand = "node scripts/startup.js"
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 5
